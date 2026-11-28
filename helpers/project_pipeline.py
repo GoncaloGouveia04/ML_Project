@@ -34,6 +34,8 @@ import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin, clone
 from sklearn.compose import ColumnTransformer
 from sklearn.feature_selection import RFE, SelectFromModel, SelectorMixin
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -48,11 +50,21 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 # scikit-learn's Parallel passes the notebook's warning filters on to the worker processes.
 from sklearn.utils.parallel import Parallel, delayed
-
-from sklearn.ensemble import (ExtraTreesClassifier, HistGradientBoostingClassifier,
-                                RandomForestClassifier, AdaBoostClassifier)
+from sklearn.naive_bayes import GaussianNB
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import (
+    BaggingClassifier,
+    RandomForestClassifier,
+    ExtraTreesClassifier,
+    AdaBoostClassifier,
+    GradientBoostingClassifier,
+    HistGradientBoostingClassifier,
+)
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
+
+from xgboost import XGBClassifier
+from catboost import CatBoostClassifier
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -485,15 +497,25 @@ def base_model(name):
     """
     models = {
         "LogisticRegression": LogisticRegression(solver="saga", max_iter=5000, random_state=RANDOM_STATE),
+        "LDA": LinearDiscriminantAnalysis(),
+        "GaussianNB": GaussianNB(),
         "KNN": KNeighborsClassifier(),
+        "DecisionTree": DecisionTreeClassifier(random_state=RANDOM_STATE),
+        "Bagging": BaggingClassifier(random_state=RANDOM_STATE),
         "RandomForest": RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1),
         "ExtraTrees": ExtraTreesClassifier(random_state=RANDOM_STATE, n_jobs=1),
         "AdaBoost": AdaBoostClassifier(random_state=RANDOM_STATE),
-        "HistGradientBoosting": HistGradientBoostingClassifier(early_stopping=False,
-                                                               random_state=RANDOM_STATE),
-        "MLP": MLPClassifier(max_iter=500, random_state=RANDOM_STATE),
+        "XGBoost": XGBClassifier(),
+        "CatBoost": CatBoostClassifier(random_state=RANDOM_STATE),
+        "GradientBoosting": GradientBoostingClassifier(random_state=RANDOM_STATE),
+        "HistGradientBoosting": HistGradientBoostingClassifier(early_stopping=False, random_state=RANDOM_STATE),
+        "MLP": MLPClassifier(max_iter=1000, random_state=RANDOM_STATE),
     }
-    return models[name]
+
+    if name not in models:
+        raise ValueError(f"Unknown model: {name}. Available models: {list(models)}")
+
+    return clone(models[name])
 
 
 def final_pipeline(config, memory=None, **prep_options):
@@ -699,7 +721,7 @@ def paired_delta(candidate, reference):
             "wins": f"{int((delta > 0).sum())}/{len(delta)}", "verdict": verdict}
 
 
-def summarise(table: pd.DataFrame, metrics=("ROC_AUC", "F1", "balanced_acc")):
+def summarise(table: pd.DataFrame, metrics=("ROC_AUC", "F1", "balanced_acc", "recall", "precision")):
     """Mean and standard deviation across folds for the chosen metrics."""
     return {f"{m} {stat}": getattr(table[m], stat)() for m in metrics for stat in ("mean", "std")}
 
