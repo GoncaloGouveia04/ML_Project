@@ -63,9 +63,6 @@ from sklearn.ensemble import (
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 
-from xgboost import XGBClassifier
-from catboost import CatBoostClassifier
-
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
@@ -505,8 +502,6 @@ def base_model(name):
         "RandomForest": RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1),
         "ExtraTrees": ExtraTreesClassifier(random_state=RANDOM_STATE, n_jobs=1),
         "AdaBoost": AdaBoostClassifier(random_state=RANDOM_STATE),
-        "XGBoost": XGBClassifier(),
-        "CatBoost": CatBoostClassifier(random_state=RANDOM_STATE),
         "GradientBoosting": GradientBoostingClassifier(random_state=RANDOM_STATE),
         "HistGradientBoosting": HistGradientBoostingClassifier(early_stopping=False, random_state=RANDOM_STATE),
         "MLP": MLPClassifier(max_iter=1000, random_state=RANDOM_STATE),

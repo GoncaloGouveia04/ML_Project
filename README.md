@@ -17,6 +17,7 @@ whole study, from exploration to the Kaggle submission, as six notebooks that sh
 | `notebooks/05_Open_Ended.ipynb` | IV. can the model be trusted to drive commercial actions? |
 | `notebooks/06_Deployment.ipynb` | V. the final pipeline applied to `test.csv` and the Kaggle file |
 | `helpers/project_pipeline.py` | Cleaning, features, the scikit-learn pipeline, the validation design and the scoring used by every notebook |
+| `images/pipeline.png` | Diagram of the whole pipeline, shown in notebook 01 |
 | `data/` | The supplied files: `train.csv`, `test.csv`, `clientes.csv`, `sample_submission.csv` |
 | `results/stage1_search.json` | Saved results of the stage-1 random search of notebook 04 |
 | `outputs/` | Created when the notebooks run: the fitted final model, its configuration and the submission CSV (not versioned) |
@@ -28,22 +29,24 @@ Anaconda), then open a terminal in the project root:
 
 ```bash
 conda env create -f environment.yml
-conda activate machine_learning_project
+conda activate machine_learning
 jupyter notebook
 ```
 
 The environment uses Python 3.13.5 with pinned versions of scikit-learn, pandas, NumPy and the
-other dependencies. In VS Code, select the `machine_learning_project` environment as the notebook kernel.
+other dependencies. In VS Code, select the `machine_learning` environment as the notebook kernel.
 
 ## Running the project
 
 Open the notebooks in the `notebooks/` folder and run them in order, **01 to 06**:
 
 - notebook 04 saves the final model and its configuration in `outputs/`, which notebooks 05 and 06 read;
-- notebook 06 writes the Kaggle file `outputs/ML_Group_33_Version01.csv`.
+- notebook 06 writes the Kaggle file `outputs/ML_Group_33_Version02.csv`.
 
-Notebook 04 runs the stage-1 random search (about 5 minutes on 12 cores) and saves its results in
-`results/stage1_search.json`; set `RUN_SEARCH = False` in notebook 04 to load them instead.
+**Running time:** notebook 04 is delivered with `RUN_SEARCH = True`, so it repeats the full stage-1
+random search (15 to 17 minutes on our computer, longer on a slower one) and saves its results in
+`results/stage1_search.json`. To skip the search, set `RUN_SEARCH = False` in the search cell of
+Section 4.4: the notebook then loads the saved results from that file instead.
 
 ## Main result
 
