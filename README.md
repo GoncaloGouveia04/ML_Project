@@ -20,6 +20,7 @@ whole study, from exploration to the Kaggle submission, as six notebooks that sh
 | `images/pipeline.png` | Diagram of the whole pipeline, shown in notebook 01 |
 | `data/` | The supplied files: `train.csv`, `test.csv`, `clientes.csv`, `sample_submission.csv` |
 | `results/stage1_search.json` | Saved results of the stage-1 random search of notebook 04 |
+| `results/ML_Group_33_Version02.csv` | The submission selected on Kaggle |
 | `outputs/` | Created when the notebooks run: the fitted final model, its configuration and the submission CSV (not versioned) |
 
 ## Environment
@@ -43,10 +44,7 @@ Open the notebooks in the `notebooks/` folder and run them in order, **01 to 06*
 - notebook 04 saves the final model and its configuration in `outputs/`, which notebooks 05 and 06 read;
 - notebook 06 writes the Kaggle file `outputs/ML_Group_33_Version02.csv`.
 
-**Running time:** notebook 04 is delivered with `RUN_SEARCH = True`, so it repeats the full stage-1
-random search (15 to 17 minutes on our computer, longer on a slower one) and saves its results in
-`results/stage1_search.json`. To skip the search, set `RUN_SEARCH = False` in the search cell of
-Section 4.4: the notebook then loads the saved results from that file instead.
+**Running time:** notebook 04 is delivered with `RUN_SEARCH = False`, so it loads the saved results of the stage-1 random search from `results/stage1_search.json`. To repeat the full search, set `RUN_SEARCH = True` in the search cell of Section 4.4 (about 17 minutes on our computer, about 30 on another).
 
 ## Main result
 
